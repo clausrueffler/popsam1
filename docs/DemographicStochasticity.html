@@ -365,19 +365,21 @@ population is either extinct or the population size has reached
 }</code></pre>
 <p>We can evaluate the function by writing</p>
 <pre class="r"><code>time_series(N0 = 3, Nmax = 10, d = 0.2, b = 0.3)</code></pre>
-<pre><code>##            t  N
-## 1  0.0000000  3
-## 2  0.4332528  4
-## 3  1.1494777  3
-## 4  1.4181219  4
-## 5  2.4001005  5
-## 6  2.4644164  6
-## 7  2.5500982  7
-## 8  3.0498958  8
-## 9  3.4209396  9
-## 10 3.5220970  8
-## 11 3.5305691  9
-## 12 3.5313758 10</code></pre>
+<pre><code>##             t N
+## 1   0.0000000 3
+## 2   0.5990696 4
+## 3   1.5236655 5
+## 4   1.8903195 6
+## 5   2.1314236 5
+## 6   3.3429647 4
+## 7   3.3521498 3
+## 8   3.5073347 2
+## 9   3.7657731 1
+## 10  7.4957110 2
+## 11  7.8969163 3
+## 12  8.1827614 2
+## 13  9.3083408 1
+## 14 10.9834670 0</code></pre>
 <p>Thus, in this case we have <em>N0=3</em>, <em>Nmax=10</em>,
 <em>d=0.2</em>, and <em>b=0.3</em>. The output of the function is a data
 frame with two columns. The first column gives the time at which an
@@ -456,10 +458,8 @@ adjust the <code>ylim</code> to start at 1, because the <span
 class="math inline">\(\ln(0) = -\infty\)</span>, which makes any plot
 with any plot where extinction can occur unreadable.</p>
 <pre class="r"><code>colors &lt;- rainbow(sim) # sets number of colors equal to number sim
-plot(results[[1]], type=&quot;s&quot;, log=&quot;y&quot;, ylim=c(1, Nmax), xlim=c(0, tmax), col=colors[1], xlab=&quot;time&quot;, ylab=&quot;population size&quot;) # plots the first simulation</code></pre>
-<pre><code>## Warning in xy.coords(x, y, xlabel, ylabel, log): 1 y value &lt;= 0 omitted from
-## logarithmic plot</code></pre>
-<pre class="r"><code>for (i in 2:sim) {# this for-loop adds all further simulations to the same graph
+plot(results[[1]], type=&quot;s&quot;, log=&quot;y&quot;, ylim=c(1, Nmax), xlim=c(0, tmax), col=colors[1], xlab=&quot;time&quot;, ylab=&quot;population size&quot;) # plots the first simulation
+for (i in 2:sim) {# this for-loop adds all further simulations to the same graph
   lines(results[[i]], type=&quot;s&quot;, col=colors[i])
 }
 
