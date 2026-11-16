@@ -16,7 +16,7 @@ left:
 
 
 
-      - text: "3. Excercise: Predator-Prey Interactions"
-        href: ./PredatorPreyPopSam.html
+#      - text: "3. Excercise: Predator-Prey Interactions"
+#       href: ./PredatorPreyPopSam.html
 #      - text: "3. Excercise: Predator-Prey Solutions"
 #        href: ./PredatorPreySolutions.html

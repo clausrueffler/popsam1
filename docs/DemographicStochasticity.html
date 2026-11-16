@@ -259,9 +259,6 @@ $(document).ready(function () {
     <li>
       <a href="./EnvironmentalStochasticityNew.html">2. Excercise: Environmental Stochasticity</a>
     </li>
-    <li>
-      <a href="./PredatorPreyPopSam.html">3. Excercise: Predator-Prey Interactions</a>
-    </li>
   </ul>
 </li>
       </ul>
@@ -368,51 +365,19 @@ population is either extinct or the population size has reached
 }</code></pre>
 <p>We can evaluate the function by writing</p>
 <pre class="r"><code>time_series(N0 = 3, Nmax = 10, d = 0.2, b = 0.3)</code></pre>
-<pre><code>##             t  N
-## 1   0.0000000  3
-## 2   0.2786082  2
-## 3   2.2445455  3
-## 4   3.0812730  2
-## 5   3.2820202  3
-## 6   3.9842558  4
-## 7   4.1839809  5
-## 8   4.5635015  6
-## 9   5.4096087  5
-## 10  6.1217145  4
-## 11  6.1863413  3
-## 12  6.2693238  4
-## 13  6.4945910  3
-## 14  6.5035743  4
-## 15  6.9348007  5
-## 16  7.0042286  6
-## 17  7.3361561  5
-## 18  7.6547945  6
-## 19  7.8638339  7
-## 20  8.0584900  8
-## 21  8.1850256  7
-## 22  8.1932652  6
-## 23  8.5116007  5
-## 24  8.9285876  4
-## 25 11.6454732  3
-## 26 12.2889198  2
-## 27 12.9014090  3
-## 28 14.3393901  2
-## 29 14.4811602  3
-## 30 14.7406266  4
-## 31 15.0673759  5
-## 32 15.1658359  6
-## 33 15.5611493  7
-## 34 15.7780851  6
-## 35 15.9457481  5
-## 36 16.0213093  4
-## 37 16.0325609  5
-## 38 16.2837160  6
-## 39 16.4368482  7
-## 40 16.9423754  6
-## 41 17.3357023  7
-## 42 17.6652807  8
-## 43 17.8725858  9
-## 44 18.7304973 10</code></pre>
+<pre><code>##            t  N
+## 1  0.0000000  3
+## 2  0.4332528  4
+## 3  1.1494777  3
+## 4  1.4181219  4
+## 5  2.4001005  5
+## 6  2.4644164  6
+## 7  2.5500982  7
+## 8  3.0498958  8
+## 9  3.4209396  9
+## 10 3.5220970  8
+## 11 3.5305691  9
+## 12 3.5313758 10</code></pre>
 <p>Thus, in this case we have <em>N0=3</em>, <em>Nmax=10</em>,
 <em>d=0.2</em>, and <em>b=0.3</em>. The output of the function is a data
 frame with two columns. The first column gives the time at which an
