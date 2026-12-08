@@ -289,8 +289,10 @@ for (t in 1:tmax) {
 
 lines(log(time.series.mean.env), type="l", lwd = 2, col="Blue")
 lines(log(row.means), type="l", lwd = 2, col="Black")
-lines(log(time.series.geo), type="l", lwd = 2, col="Green")
+lines(log(time.series.geo), type="l", lwd = 2, col="Dark green")
 lines(rowMeans(log(results)), type="l", lwd = 2, col="Magenta")
+
+sum(results[sim , ] < 10)
 ```
 
 Let us make a couple of observations about this last plot, which is based on ```sim=50```.

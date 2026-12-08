@@ -361,25 +361,25 @@ population is either extinct or the population size has reached
     N &lt;- N + event # updates population size
     output &lt;- rbind(output, c(t, N)) # updates output by adding a new row
   }
-  return(output) # instruct the function to return the output data
+  output # instruct the function to return the output data
 }</code></pre>
 <p>We can evaluate the function by writing</p>
 <pre class="r"><code>time_series(N0 = 3, Nmax = 10, d = 0.2, b = 0.3)</code></pre>
 <pre><code>##             t N
 ## 1   0.0000000 3
-## 2   0.5990696 4
-## 3   1.5236655 5
-## 4   1.8903195 6
-## 5   2.1314236 5
-## 6   3.3429647 4
-## 7   3.3521498 3
-## 8   3.5073347 2
-## 9   3.7657731 1
-## 10  7.4957110 2
-## 11  7.8969163 3
-## 12  8.1827614 2
-## 13  9.3083408 1
-## 14 10.9834670 0</code></pre>
+## 2   0.1891537 4
+## 3   0.4529589 3
+## 4   0.7380784 2
+## 5   1.7521781 3
+## 6   1.9246632 4
+## 7   2.1521015 3
+## 8   2.6314408 2
+## 9   2.7097556 1
+## 10  3.4222835 2
+## 11  4.5055927 1
+## 12  4.9343913 2
+## 13  5.4852154 1
+## 14 11.4560539 0</code></pre>
 <p>Thus, in this case we have <em>N0=3</em>, <em>Nmax=10</em>,
 <em>d=0.2</em>, and <em>b=0.3</em>. The output of the function is a data
 frame with two columns. The first column gives the time at which an
@@ -389,7 +389,7 @@ is due to the stochastic nature of the simulation. Let us visualize a
 time series (now for <em>Nmax=200</em>).</p>
 <pre class="r"><code>demographic.stoch &lt;- time_series(3, 200, 0.2, 0.3)
 plot(demographic.stoch, type=&quot;l&quot;, xlab=&quot;time&quot;, ylab=&quot;population size&quot;)</code></pre>
-<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-5-1.png" width="672" /></p>
+<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-6-1.png" width="672" /></p>
 <p>Maybe in your particular simulation the population went extinct? If
 so, execute the function again to see whether it might then have reached
 <em>Nmax</em> before going extinct.</p>
@@ -399,7 +399,7 @@ are studying: a change in population size occurs through either an
 increase of 1 or a decrease of 1.</p>
 <pre class="r"><code>demographic.stoch &lt;- time_series(3, 50, 0.2, 0.3)
 plot(demographic.stoch, type=&quot;s&quot;, xlab=&quot;time&quot;, ylab=&quot;population size&quot;)</code></pre>
-<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-6-1.png" width="672" /></p>
+<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-7-1.png" width="672" /></p>
 <p>This option also reveals more clearly that the time span between
 events is variable (because events occur randomly and the time span
 between events is determined by a draw from a exponential distribution).
@@ -411,7 +411,7 @@ size.</p>
 <p>Since we are dealing with a stochastic version of exponential growth
 we might want to plot the population size on a log-scale.</p>
 <pre class="r"><code>plot(demographic.stoch, log=&quot;y&quot;, type=&quot;s&quot;, xlab=&quot;time&quot;, ylab=&quot;ln(population size)&quot;)</code></pre>
-<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-7-1.png" width="672" /></p>
+<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-8-1.png" width="672" /></p>
 <pre class="r"><code># The option log=&quot;y&quot; automatically produces a plot where population size is on a logarithmic scale. However, you will get a warning whenever your simulation results in extinction because the logarithm of 0 is minus infinity.</code></pre>
 <p>You can vary the parameters <em>N0</em>, <em>Nmax</em>, <em>d</em>
 and <em>b</em> and investigate their effect on the time series, more
@@ -425,7 +425,7 @@ start by setting the parameters where we add one additional parameter,
 We can do this using the same construction we used when investigating
 many runs of environmental stochasticity.</p>
 <pre class="r"><code>N0 &lt;- 3
-Nmax &lt;- 50
+Nmax &lt;- 100
 d &lt;- 0.5
 b &lt;- 0.55
 sim &lt;- 50 # this sets the number of simulations
@@ -441,7 +441,10 @@ the longest simulation run.</p>
   for (i in 1:sim) {
   maxt[i] &lt;- max(results[[i]][1]) # determines the length of the ith time series and stores the result in the object maxt
   }
-tmax &lt;- max(maxt) # the length of the longest time series is assigned to the parameter tmax</code></pre>
+tmax &lt;- max(maxt) # the length of the longest time series is assigned to the parameter tmax
+
+tmax</code></pre>
+<pre><code>## [1] 123.0533</code></pre>
 <p>Next comes the code that produces the plots, first on a normal
 scale.</p>
 <pre class="r"><code>colors &lt;- rainbow(sim) # sets number of colors equal to number sim
@@ -452,20 +455,31 @@ for (i in 2:sim) {# this for-loop adds all further simulations to the same graph
 
 # Let us add a line showing the deterministic dynamics, that is, in the absence of demographic stochasticity.
 curve(N0*exp(x*(b - d)), from = 0, to = tmax, add=TRUE)</code></pre>
-<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-10-1.png" width="672" /></p>
+<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-11-1.png" width="672" /></p>
 <p>And then on the log-scale. Note that for the log-scale we have to
 adjust the <code>ylim</code> to start at 1, because the <span
 class="math inline">\(\ln(0) = -\infty\)</span>, which makes any plot
 with any plot where extinction can occur unreadable.</p>
 <pre class="r"><code>colors &lt;- rainbow(sim) # sets number of colors equal to number sim
-plot(results[[1]], type=&quot;s&quot;, log=&quot;y&quot;, ylim=c(1, Nmax), xlim=c(0, tmax), col=colors[1], xlab=&quot;time&quot;, ylab=&quot;population size&quot;) # plots the first simulation
-for (i in 2:sim) {# this for-loop adds all further simulations to the same graph
+plot(results[[1]], type=&quot;s&quot;, log=&quot;y&quot;, ylim=c(1, Nmax), xlim=c(0, tmax), col=colors[1], xlab=&quot;time&quot;, ylab=&quot;ln(population size)&quot;) # plots the first simulation</code></pre>
+<pre><code>## Warning in xy.coords(x, y, xlabel, ylabel, log): 1 y value &lt;= 0 omitted from
+## logarithmic plot</code></pre>
+<pre class="r"><code>for (i in 2:sim) {# this for-loop adds all further simulations to the same graph
   lines(results[[i]], type=&quot;s&quot;, col=colors[i])
 }
 
 # Let us add a line showing the deterministic dynamics, that is, in the absence of demographic stochasticity.
 curve(N0*exp(x*(b - d)), from = 0, to = tmax, add=TRUE)</code></pre>
-<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-11-1.png" width="672" /></p>
+<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-12-1.png" width="672" /></p>
+<pre class="r"><code>colors &lt;- rainbow(sim) # sets number of colors equal to number sim
+plot(results[[1]][ , 1], log(results[[1]][ , 2]), type=&quot;s&quot;, ylim=c(0, log(Nmax)), xlim=c(0, tmax), col=colors[1], xlab=&quot;time&quot;, ylab=&quot;ln(population size)&quot;) # plots the first simulation
+for (i in 2:sim) {# this for-loop adds all further simulations to the same graph
+  lines(results[[i]][ , 1], log(results[[i]][ , 2]), type=&quot;s&quot;, col=colors[i])
+}
+
+# Let us add a line showing the deterministic dynamics, that is, in the absence of demographic stochasticity.
+curve(log(N0*exp(x*(b - d))), from = 0, to = tmax, add=TRUE)</code></pre>
+<p><img src="DemographicStochasticity_files/figure-html/unnamed-chunk-12-2.png" width="672" /></p>
 <p>This results in a figure showing 50 simulation runs. From this
 figure, you can visually count how many of these runs end in extinction
 and non-extinction, respectively.</p>
